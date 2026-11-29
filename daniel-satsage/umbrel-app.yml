@@ -3,7 +3,7 @@ id: daniel-satsage
 category: bitcoin
 name: SatSage
 icon: https://raw.githubusercontent.com/Juniormind1/SatSage/main/web/img/pfeiffe-icon.png
-version: "1.0.2"
+version: "1.0.3"
 tagline: Know your sats — on-chain holding periods for tax and overview
 description: >-
   SatSage analyses your XPUB wallets and reconstructs when your sats entered or
@@ -14,7 +14,7 @@ description: >-
   after opening the app.
 
 
-  SatSage uses the Bitcoin node and Electrum server already installed on your
+  SatSage uses the Bitcoin node and the Fulcrum app already installed on your
   Umbrel, so wallet addresses are never revealed to a third-party explorer. If
   the mempool app is installed, SatSage uses it for prices and block links as
   well. These connection settings are preconfigured and locked; everything else
@@ -56,19 +56,17 @@ description: >-
   from the public sources listed above. Public fallbacks for prices, e-mail
   notifications and the optional LLM assistant are switched off by default.
 releaseNotes: >-
-  SatSage 1.0.2. Masked fields (login, setup, app password, SMTP password,
-  LLM key, data source secrets) get an eye button to show and hide the
-  value. The navigation stays pinned by default when the window is wide
-  enough. After a history scan, "Already spent" appears under the UTXOs
-  without reopening the wallet. libbitcoin: the native query stays on with
-  store.address and no longer connects to the other port once one answers.
-  The transaction cache writes atomically, so batch transactions keep their
-  bundle reliably.
+  Store release 1.0.3. SatSage itself is unchanged (image 1.0.2). The app
+  now depends on the official Fulcrum app instead of electrs and connects
+  to Fulcrum's plaintext Electrum port 50002. Wallet data and xpubs in this
+  app are kept. Wait until Fulcrum has finished indexing before you update:
+  Umbrel does not check that the index is complete. Electrs can be removed
+  afterwards if no other app needs it.
 
 developer: Juniormind1
 website: https://github.com/Juniormind1/SatSage
 dependencies:
-  - electrs
+  - fulcrum
 repo: https://github.com/Juniormind1/SatSage
 support: https://github.com/Juniormind1/SatSage/issues
 

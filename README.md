@@ -24,7 +24,11 @@ https://github.com/DanielTheMan59/satsage-umbrel-store
 
 umbrelOS reads the default branch (`main`) only.
 
-SatSage needs **electrs** on the Umbrel. Electrs depends on **Bitcoin Core**, so both have to be installed. The manifest depends on `electrs`; Bitcoin Core's RPC settings come through that dependency. Connection fields are filled in by Umbrel and locked in the app.
+SatSage needs the official **Fulcrum** app on the Umbrel (app id `fulcrum`). Fulcrum depends on **Bitcoin Core**, so both have to be installed. The manifest depends on `fulcrum`. Umbrel fills in Fulcrum's address from `APP_FULCRUM_NODE_IP` and `APP_FULCRUM_NODE_PORT` (plaintext TCP **50002**, no TLS). Electrs is not used.
+
+Wait until Fulcrum has finished indexing before you apply the SatSage update. Umbrel offers the update as soon as the Fulcrum app is installed; it does not wait for the index. Until that index is complete, wallet scans cannot succeed.
+
+The app id stays `daniel-satsage`, so an update keeps wallets and xpubs already stored in this app. Electrs can be uninstalled afterwards if no other app needs it.
 
 ## Switching stores
 
@@ -32,4 +36,4 @@ SatSage needs **electrs** on the Umbrel. Electrs depends on **Bitcoin Core**, so
 
 ## Updates
 
-After reviewing a new SatSage release, bump `version` in `daniel-satsage/umbrel-app.yml` and set `image` in `daniel-satsage/docker-compose.yml` to the new tag **and** manifest-list digest in the same commit. Umbrel offers an update only when `version` changes, and it runs new code only when the image reference changes with it. Do not publish a floating tag or `:latest`.
+Umbrel offers an update only when `version` in `daniel-satsage/umbrel-app.yml` changes. A new SatSage program also needs a new image tag and manifest-list digest in `daniel-satsage/docker-compose.yml` in the same commit. A wiring change, such as pointing at Fulcrum, is applied when Umbrel recreates the container, even if the image digest stays the same. Do not publish a floating tag or `:latest`.
