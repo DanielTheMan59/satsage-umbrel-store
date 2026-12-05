@@ -25,11 +25,13 @@ services:
       # Browser requests arrive through app_proxy with the original Host, e.g.
       # umbrel.local:8732, a LAN IP, or the Tor hidden service.
       SATSAGE_HOST_ALLOWLIST: "$DEVICE_DOMAIN_NAME,*.local,.onion,192.168.*.*,10.*.*.*,172.16.*.*"
-      # Electrum protocol from the electrs dependency (or an app implementing it).
-      FULCRUM_HOST: $APP_ELECTRS_NODE_IP
-      FULCRUM_PORT: $APP_ELECTRS_NODE_PORT
+      # Electrum protocol from the official Fulcrum app (id: fulcrum).
+      # exports.sh: APP_FULCRUM_NODE_IP=10.21.21.200, APP_FULCRUM_NODE_PORT=50002.
+      # The Fulcrum container sets TCP (plaintext), not SSL, on that port.
+      FULCRUM_HOST: $APP_FULCRUM_NODE_IP
+      FULCRUM_PORT: $APP_FULCRUM_NODE_PORT
       FULCRUM_SSL: "false"
-      # Bitcoin Core RPC, sourced transitively via the electrs dependency.
+      # Bitcoin Core RPC, sourced transitively via the fulcrum dependency.
       NODE_IP: $APP_BITCOIN_NODE_IP
       RPCPORT: $APP_BITCOIN_RPC_PORT
       RPCUSER: $APP_BITCOIN_RPC_USER
